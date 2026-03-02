@@ -17,21 +17,23 @@ Los buscadores tradicionales requieren que el usuario escriba la palabra exacta 
 
 Además, como reto técnico personal, quise implementar un **sistema de respaldo (Failover)** para que la API no colapse si el proveedor principal de Inteligencia Artificial falla o se queda sin cuota.
 
-[graph TD
-    classDef user fill:#f9f9f9,stroke:#333,stroke-width:2px;
-    classDef model fill:#e1f5fe,stroke:#039be5,stroke-width:2px;
-    classDef db fill:#e8f5e9,stroke:#43a047,stroke-width:2px;
-    classDef llm fill:#fff3e0,stroke:#fb8c00,stroke-width:2px;
+```mermaid
+    graph TD
+        classDef user fill:#f9f9f9,stroke:#333,stroke-width:2px;
+        classDef model fill:#e1f5fe,stroke:#039be5,stroke-width:2px;
+        classDef db fill:#e8f5e9,stroke:#43a047,stroke-width:2px;
+        classDef llm fill:#fff3e0,stroke:#fb8c00,stroke-width:2px;
 
-    A[🔍 Consulta del Usuario]:::user -->|Texto| B(Modelo de Embedding<br/>Google Gemini):::model
-    B -->|Vector 3072d| C[(Base de Datos Vectorial<br/>PostgreSQL + pgvector)]:::db
-    C -->|Top 5 SKUs Recuperados| D{Motor RAG<br/>Generación de Respuesta}:::llm
-    
-    D -.->|Vía Principal| E[Gemini 2.5 Flash / Pro]:::llm
-    D -.->|Fallback (Si Google falla)| F[Claude 3 Haiku / Sonnet]:::llm
-    
-    E --> G[✅ Recomendación Final + Productos]:::user
-    F --> G]
+        A[🔍 Consulta del Usuario]:::user -->|Texto| B(Modelo de Embedding<br/>Google Gemini):::model
+        B -->|Vector 3072d| C[(Base de Datos Vectorial<br/>PostgreSQL + pgvector)]:::db
+        C -->|Top 5 SKUs Recuperados| D{Motor RAG<br/>Generación de Respuesta}:::llm
+        
+        D -.->|Vía Principal| E[Gemini 2.5 Flash / Pro]:::llm
+        D -.->|Fallback (Si Google falla)| F[Claude 3 Haiku / Sonnet]:::llm
+        
+        E --> G[✅ Recomendación Final + Productos]:::user
+        F --> G
+```
 
 ## 🏗️ Cómo funciona la Arquitectura (Paso a Paso)
 
