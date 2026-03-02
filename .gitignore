@@ -1,0 +1,19 @@
+# Entorno Virtual
+venv/
+.venv/
+env/
+
+# Variables de entorno (¡CRÍTICO!)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs
+.vscode/
+.idea/
+
+# Base de Datos local (Docker maneja esto, pero por si acaso)
+postgres-local/

@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    container_name: retail_rag_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app  # Sincroniza tu código local con el contenedor para ver cambios en vivo
+    environment:
+      - DATABASE_URL=postgresql://postgres:db_pass@db:5435/retail_rag
+      - GEMINI_API_KEY=${GEMINI_API_KEY} # O la API key del LLM que decidas usar
+      - JWT_SECRET=una_clave_secreta_muy_segura_para_el_mvp
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: retail_rag_db
+    ports:
+      - "5435:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=db_pass
+      - POSTGRES_DB=retail_rag
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
